@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futebol | PLACAR Blog de Esportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #00e676;
+      --preto: #0a0a0a;
+      --cinza-escuro: #111;
+      --cinza-medio: #1e1e1e;
+      --cinza-claro: #2e2e2e;
+      --texto: #e0e0e0;
+      --texto-suave: #888;
+      --branco: #f5f5f5;
+    }
+
+    body {
+      background: var(--preto);
+      color: var(--texto);
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--preto);
+      border-bottom: 2px solid var(--verde);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--branco);
+      letter-spacing: 4px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--verde); }
+
+    nav ul { list-style: none; display: flex; gap: 0.2rem; }
+
+    nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      text-decoration: none;
+      padding: 0.4rem 1rem;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.ativo { color: var(--verde); border-color: var(--verde); }
+
+    /* PAGE HERO */
+    .page-hero {
+      position: relative;
+      height: 55vh;
+      min-height: 380px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .page-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 3rem 2rem;
+    }
+
+    .breadcrumb {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb a { color: var(--texto-suave); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--verde); }
+
+    .page-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      letter-spacing: 3px;
+      color: var(--branco);
+      line-height: 1;
+    }
+
+    .page-hero h1 span { color: var(--verde); }
+
+    /* CONTENT AREA */
+    .content-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+    }
+
+    /* INTRO */
+    .intro-box {
+      background: var(--cinza-escuro);
+      border-left: 4px solid var(--verde);
+      padding: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .intro-box p {
+      font-size: 1.05rem;
+      color: var(--texto);
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    /* ARTIGOS */
+    .artigos-lista { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .artigo {
+      background: var(--cinza-escuro);
+      border: 1px solid #1a1a1a;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .artigo:hover { border-color: var(--verde); }
+
+    .artigo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .artigo-body { padding: 1.5rem; }
+
+    .artigo-cat {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 0.6rem;
+    }
+
+    .artigo-body h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .artigo-body p {
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .artigo-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 0.8rem;
+    }
+
+    .artigo-meta span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+    .widget {
+      background: var(--cinza-escuro);
+      border: 1px solid #1a1a1a;
+      padding: 1.5rem;
+    }
+
+    .widget h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--verde);
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .ranking-item:last-child { border-bottom: none; }
+
+    .rank-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--verde);
+      width: 28px;
+    }
+
+    .rank-info { flex: 1; }
+
+    .rank-info strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--branco);
+    }
+
+    .rank-info span {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      border: 1px solid #2a2a2a;
+      padding: 0.3rem 0.8rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .tag:hover { color: var(--verde); border-color: var(--verde); }
+
+    /* TABS */
+    .tabs-wrap { margin-bottom: 2rem; }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid #1a1a1a;
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+
+    .tab.active { color: var(--verde); border-color: var(--verde); }
+
+    footer {
+      background: #050505;
+      border-top: 2px solid var(--verde);
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo { display: block; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.88rem; color: var(--texto-suave); line-height: 1.7; }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.4rem; }
+    .footer-col ul li a { font-size: 0.88rem; color: var(--texto-suave); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--branco); }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 1.5rem;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; color: var(--texto-suave); }
+    .footer-bottom span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); }
+
+    @media (max-width: 900px) {
+      .content-wrap { grid-template-columns: 1fr; }
+      .artigo { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">PLA<span>CAR</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html" class="ativo">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html">Basquete</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1400&q=80" alt="Estádio de futebol lotado">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Futebol</div>
+      <h1>Futebol <span>⚽</span></h1>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <div class="main-content">
+      <div class="intro-box">
+        <p>O futebol é o esporte mais popular do planeta, e no Brasil ele tem uma dimensão ainda maior: é cultura, identidade e paixão. Aqui no PLACAR você encontra cobertura completa — do Brasileirão às grandes ligas europeias, das análises táticas aos bastidores dos clubes que movem multidões.</p>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">Nacional</div>
+        <div class="tab">Internacional</div>
+        <div class="tab">Seleção</div>
+      </div>
+
+      <div class="artigos-lista">
+
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=80" alt="Jogador comemorando gol">
+          <div class="artigo-body">
+            <div class="artigo-cat">Brasileirão · Análise</div>
+            <h2>A tática que está revolucionando o futebol brasileiro em 2025</h2>
+            <p>O uso intensivo do pressão alta e da marcação por zona vem transformando o jogo nos principais clubes do Brasil. Entenda como essa evolução tática está mudando os resultados e o estilo de jogo das equipes mais competitivas do campeonato nacional.</p>
+            <div class="artigo-meta">
+              <span>📅 12 Mai 2025</span>
+              <span>✍️ Marcos Oliveira</span>
+              <span>📖 8 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400&q=80" alt="Torcida em estádio">
+          <div class="artigo-body">
+            <div class="artigo-cat">Copa do Mundo · Retrospectiva</div>
+            <h2>Os maiores momentos da história das Copas do Mundo masculinas</h2>
+            <p>De Pelé em 1970 a Mbappé em 2022, a Copa do Mundo produziu cenas inesquecíveis que transcendem o esporte. Revisitamos os gols, as viradas e os dramas que definiram décadas e gerações de torcedores ao redor do globo.</p>
+            <div class="artigo-meta">
+              <span>📅 08 Mai 2025</span>
+              <span>✍️ Ana Souza</span>
+              <span>📖 12 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?w=400&q=80" alt="Bola de futebol">
+          <div class="artigo-body">
+            <div class="artigo-cat">Champions League · Preview</div>
+            <h2>Champions 2025: favoritos, surpresas e o papel dos brasileiros</h2>
+            <p>A edição atual da Champions League promete emoções até o último minuto. Analisamos os candidatos ao título, as equipes azarão que podem surpreender e o desempenho dos jogadores brasileiros nas grandes equipes europeias desta temporada.</p>
+            <div class="artigo-meta">
+              <span>📅 03 Mai 2025</span>
+              <span>✍️ Pedro Lima</span>
+              <span>📖 10 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h3>Classificação</h3>
+        <div class="ranking-item">
+          <div class="rank-num">1</div>
+          <div class="rank-info"><strong>Flamengo</strong><span>68 pontos — 34 jogos</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">2</div>
+          <div class="rank-info"><strong>Palmeiras</strong><span>64 pontos — 34 jogos</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">3</div>
+          <div class="rank-info"><strong>Athletico-PR</strong><span>61 pontos — 34 jogos</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">4</div>
+          <div class="rank-info"><strong>Grêmio</strong><span>58 pontos — 34 jogos</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">5</div>
+          <div class="rank-info"><strong>São Paulo</strong><span>55 pontos — 34 jogos</span></div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h3>Próximos Jogos</h3>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>Fla × Palmeiras</strong>
+            <span>Sáb 17/05 · 16h · Maracanã</span>
+          </div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>Grêmio × Inter</strong>
+            <span>Dom 18/05 · 20h · Beira-Rio</span>
+          </div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>Atlético × Cruzeiro</strong>
+            <span>Seg 19/05 · 19h · Arena MRV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h3>Temas</h3>
+        <div class="tag-cloud">
+          <span class="tag">Brasileirão</span>
+          <span class="tag">Champions</span>
+          <span class="tag">Copa do Mundo</span>
+          <span class="tag">Seleção</span>
+          <span class="tag">Libertadores</span>
+          <span class="tag">Tática</span>
+          <span class="tag">Transferências</span>
+          <span class="tag">Arbitragem</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">PLA<span>CAR</span></a>
+      <p>O portal esportivo que analisa além do resultado.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Seções</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html">Basquete</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre</h4>
+      <ul>
+        <li><a href="contato.html">Nossa equipe</a></li>
+        <li><a href="contato.html">Política editorial</a></li>
+        <li><a href="contato.html">Anuncie conosco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PLACAR Blog de Esportes. Todos os direitos reservados.</p>
+    <span>Feito com paixão pelo esporte</span>
+  </div>
+</footer>
+
+</body>
+</html>

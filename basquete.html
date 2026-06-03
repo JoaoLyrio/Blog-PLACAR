@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basquete | PLACAR Blog de Esportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #00e676;
+      --laranja: #ff6d00;
+      --preto: #0a0a0a;
+      --cinza-escuro: #111;
+      --cinza-medio: #1e1e1e;
+      --texto: #e0e0e0;
+      --texto-suave: #888;
+      --branco: #f5f5f5;
+    }
+
+    body { background: var(--preto); color: var(--texto); font-family: 'Barlow', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    header { background: var(--preto); border-bottom: 2px solid var(--verde); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--branco); letter-spacing: 4px; text-decoration: none; }
+    .logo span { color: var(--verde); }
+    nav ul { list-style: none; display: flex; gap: 0.2rem; }
+    nav a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); text-decoration: none; padding: 0.4rem 1rem; border: 1px solid transparent; transition: all 0.2s; }
+    nav a:hover, nav a.ativo { color: var(--verde); border-color: var(--verde); }
+
+    .page-hero { position: relative; height: 55vh; min-height: 380px; overflow: hidden; display: flex; align-items: flex-end; }
+    .page-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.25) hue-rotate(10deg); }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,109,0,0.15) 0%, transparent 60%); }
+    .page-hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; width: 100%; padding: 3rem 2rem; }
+    .breadcrumb { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 1rem; }
+    .breadcrumb a { color: var(--texto-suave); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--laranja); }
+    .page-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: 3px; color: var(--branco); line-height: 1; }
+    .page-hero h1 span { color: var(--laranja); }
+
+    .content-wrap { max-width: 1280px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+
+    .intro-box { background: var(--cinza-escuro); border-left: 4px solid var(--laranja); padding: 1.8rem; margin-bottom: 3rem; }
+    .intro-box p { font-size: 1.05rem; color: var(--texto); line-height: 1.8; font-style: italic; }
+
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--branco); border-bottom: 1px solid #222; padding-bottom: 1rem; margin-bottom: 2rem; }
+    .section-title span { color: var(--laranja); }
+
+    /* ARTIGOS */
+    .artigos-lista { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 3rem; }
+
+    .artigo { background: var(--cinza-escuro); border: 1px solid #1a1a1a; display: grid; grid-template-columns: 220px 1fr; overflow: hidden; transition: border-color 0.2s; }
+    .artigo:hover { border-color: var(--laranja); }
+    .artigo img { width: 100%; height: 100%; min-height: 140px; object-fit: cover; }
+    .artigo-body { padding: 1.3rem; }
+    .artigo-cat { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); margin-bottom: 0.5rem; }
+    .artigo-body h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--branco); margin-bottom: 0.6rem; line-height: 1.2; }
+    .artigo-body p { font-size: 0.88rem; color: var(--texto-suave); line-height: 1.6; }
+    .artigo-meta { display: flex; gap: 1rem; border-top: 1px solid #2a2a2a; padding-top: 0.7rem; margin-top: 0.8rem; }
+    .artigo-meta span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-suave); }
+
+    /* STATS BOX */
+    .stats-box { background: var(--cinza-escuro); border: 1px solid #1a1a1a; border-top: 3px solid var(--laranja); padding: 2rem; margin-bottom: 3rem; }
+
+    .stats-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--branco); margin-bottom: 1.5rem; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+    .stat-item { text-align: center; }
+
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--laranja); line-height: 1; }
+
+    .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); margin-top: 0.3rem; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+    .widget { background: var(--cinza-escuro); border: 1px solid #1a1a1a; padding: 1.5rem; }
+
+    .widget h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--laranja); border-bottom: 1px solid #2a2a2a; padding-bottom: 0.8rem; margin-bottom: 1rem; }
+
+    .ranking-item { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #1a1a1a; }
+    .ranking-item:last-child { border-bottom: none; }
+    .rank-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--laranja); width: 28px; }
+    .rank-info { flex: 1; }
+    .rank-info strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--branco); }
+    .rank-info span { font-size: 0.78rem; color: var(--texto-suave); }
+
+    .mvp-card { text-align: center; }
+    .mvp-card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 1rem; filter: grayscale(30%); }
+    .mvp-card .mvp-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--branco); }
+    .mvp-card .mvp-team { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--laranja); }
+    .mvp-card .mvp-stats { margin-top: 1rem; display: flex; justify-content: space-around; border-top: 1px solid #2a2a2a; padding-top: 1rem; }
+    .mvp-stats div { text-align: center; }
+    .mvp-stats .num { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--branco); line-height: 1; }
+    .mvp-stats .lbl { font-size: 0.7rem; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 1px; }
+
+    footer { background: #050505; border-top: 2px solid var(--verde); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .logo { display: block; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.88rem; color: var(--texto-suave); line-height: 1.7; }
+    .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.4rem; }
+    .footer-col ul li a { font-size: 0.88rem; color: var(--texto-suave); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--branco); }
+    .footer-bottom { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1a1a1a; padding-top: 1.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: var(--texto-suave); }
+    .footer-bottom span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); }
+
+    @media (max-width: 900px) {
+      .content-wrap { grid-template-columns: 1fr; }
+      .artigo { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">PLA<span>CAR</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html" class="ativo">Basquete</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1400&q=80" alt="Basquete enterrada">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Basquete</div>
+      <h1>Basquete <span>🏀</span></h1>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <div class="main-content">
+      <div class="intro-box">
+        <p>O basquete é o esporte da velocidade, da criatividade e da explosão. Da quadra da NBA ao asfalto dos playgrounds urbanos, o jogo de James Naismith evoluiu para muito mais do que uma esportiva — é cultura pop, moda e identidade. No PLACAR, você acompanha as últimas da NBA, o crescente basquete brasileiro e análises que vão além dos números.</p>
+      </div>
+
+      <div class="stats-box">
+        <h3>🏀 NBA 2024-25 em Números</h3>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">30</div>
+            <div class="stat-label">Franquias NBA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">82</div>
+            <div class="stat-label">Jogos por temporada</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">450</div>
+            <div class="stat-label">Atletas na liga</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">16</div>
+            <div class="stat-label">Times nos playoffs</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Últimas <span>Análises</span></h2>
+
+      <div class="artigos-lista">
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?w=300&q=80" alt="Quadra de basquete">
+          <div class="artigo-body">
+            <div class="artigo-cat">NBA · Análise Tática</div>
+            <h2>Como a era dos "positionless players" está redefinindo o jogo moderno</h2>
+            <p>O basquete moderno eliminou as posições tradicionais: hoje, armadores defendem pivôs e ala-pivôs de 2,10m conduzem o ataque. Analistas chamam isso de a maior revolução tática da história da NBA.</p>
+            <div class="artigo-meta">
+              <span>📅 15 Mai 2025</span>
+              <span>✍️ Lucas Ferreira</span>
+              <span>📖 9 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1509077890016-5e6e2d7cd6cf?w=300&q=80" alt="Jogador de basquete">
+          <div class="artigo-body">
+            <div class="artigo-cat">NBB · Cobertura</div>
+            <h2>A ascensão do basquete brasileiro: NBB bate recordes de audiência em 2025</h2>
+            <p>O Novo Basquete Brasil registrou os maiores números de sua história em 2025, com arenas lotadas, contratos milionários e uma geração de jovens talentos que miram na NBA. O basquete chegou para ficar no Brasil.</p>
+            <div class="artigo-meta">
+              <span>📅 10 Mai 2025</span>
+              <span>✍️ Carla Mendes</span>
+              <span>📖 7 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="artigo">
+          <img src="https://images.unsplash.com/photo-1488454-4aad504c7e02?w=300&q=80" alt="Bola de basquete">
+          <div class="artigo-body">
+            <div class="artigo-cat">História · Lendas</div>
+            <h2>Jordan vs. LeBron: o debate sem fim que define gerações de fãs</h2>
+            <p>Michael Jordan ou LeBron James? A questão divide fãs há décadas e provavelmente nunca terá uma resposta definitiva. Mas podemos analisar as evidências, os contextos e o impacto cultural de cada um no esporte e na sociedade.</p>
+            <div class="artigo-meta">
+              <span>📅 05 Mai 2025</span>
+              <span>✍️ Rodrigo Costa</span>
+              <span>📖 14 min</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="widget">
+        <h3>Conferência Leste</h3>
+        <div class="ranking-item">
+          <div class="rank-num">1</div>
+          <div class="rank-info"><strong>Boston Celtics</strong><span>61-21 — .744</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">2</div>
+          <div class="rank-info"><strong>Cleveland Cavaliers</strong><span>58-24 — .707</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">3</div>
+          <div class="rank-info"><strong>New York Knicks</strong><span>51-31 — .622</span></div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-num">4</div>
+          <div class="rank-info"><strong>Milwaukee Bucks</strong><span>48-34 — .585</span></div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h3>MVP da Temporada</h3>
+        <div class="mvp-card">
+          <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=300&q=80" alt="Jogador MVP">
+          <div class="mvp-name">Nikola Jokić</div>
+          <div class="mvp-team">Denver Nuggets</div>
+          <div class="mvp-stats">
+            <div><div class="num">26.4</div><div class="lbl">PPG</div></div>
+            <div><div class="num">12.7</div><div class="lbl">REB</div></div>
+            <div><div class="num">9.0</div><div class="lbl">AST</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h3>Próximas Partidas</h3>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>GSW × LAL</strong>
+            <span>Sex 16/05 · 22h30</span>
+          </div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>BOS × NYK</strong>
+            <span>Sáb 17/05 · 21h00</span>
+          </div>
+        </div>
+        <div class="ranking-item">
+          <div class="rank-info">
+            <strong>MIA × CHI</strong>
+            <span>Dom 18/05 · 19h30</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">PLA<span>CAR</span></a>
+      <p>O portal esportivo que analisa além do resultado.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Seções</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html">Basquete</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre</h4>
+      <ul>
+        <li><a href="contato.html">Nossa equipe</a></li>
+        <li><a href="contato.html">Política editorial</a></li>
+        <li><a href="contato.html">Anuncie conosco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PLACAR Blog de Esportes. Todos os direitos reservados.</p>
+    <span>Feito com paixão pelo esporte</span>
+  </div>
+</footer>
+
+</body>
+</html>

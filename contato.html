@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | PLACAR Blog de Esportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #00e676;
+      --preto: #0a0a0a;
+      --cinza-escuro: #111;
+      --cinza-medio: #1e1e1e;
+      --texto: #e0e0e0;
+      --texto-suave: #888;
+      --branco: #f5f5f5;
+    }
+
+    body { background: var(--preto); color: var(--texto); font-family: 'Barlow', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    header { background: var(--preto); border-bottom: 2px solid var(--verde); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--branco); letter-spacing: 4px; text-decoration: none; }
+    .logo span { color: var(--verde); }
+    nav ul { list-style: none; display: flex; gap: 0.2rem; }
+    nav a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); text-decoration: none; padding: 0.4rem 1rem; border: 1px solid transparent; transition: all 0.2s; }
+    nav a:hover, nav a.ativo { color: var(--verde); border-color: var(--verde); }
+
+    /* HERO */
+    .page-hero { background: linear-gradient(135deg, #0a0a0a 0%, #111 50%, #0a1a0a 100%); padding: 5rem 2rem 4rem; border-bottom: 1px solid #1a1a1a; text-align: center; }
+    .breadcrumb { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: var(--texto-suave); text-decoration: none; }
+    .page-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 6rem); letter-spacing: 4px; color: var(--branco); line-height: 1; margin-bottom: 1rem; }
+    .page-hero h1 span { color: var(--verde); }
+    .page-hero p { color: var(--texto-suave); font-size: 1.1rem; max-width: 540px; margin: 0 auto; }
+
+    /* CONTENT */
+    .content-wrap { max-width: 1280px; margin: 0 auto; padding: 5rem 2rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 5rem; align-items: start; }
+
+    /* FORM */
+    .form-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--branco); margin-bottom: 0.5rem; }
+    .form-section > p { color: var(--texto-suave); margin-bottom: 2.5rem; }
+
+    .form-group { margin-bottom: 1.5rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); margin-bottom: 0.5rem; }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--cinza-escuro);
+      border: 1px solid #2a2a2a;
+      color: var(--texto);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--verde); }
+
+    input::placeholder, textarea::placeholder { color: #444; }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    select option { background: var(--cinza-escuro); }
+
+    .checkboxes { margin-bottom: 1.5rem; }
+
+    .checkbox-label { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; margin-bottom: 0.7rem; }
+
+    .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; border: 1px solid #2a2a2a; background: var(--cinza-escuro); flex-shrink: 0; cursor: pointer; accent-color: var(--verde); }
+
+    .checkbox-label span { font-size: 0.92rem; color: var(--texto-suave); }
+
+    .btn-submit {
+      background: var(--verde);
+      color: var(--preto);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-submit:hover { background: var(--branco); transform: translateY(-2px); }
+
+    /* SIDEBAR INFO */
+    .info-section { display: flex; flex-direction: column; gap: 2rem; }
+
+    .info-card { background: var(--cinza-escuro); border: 1px solid #1a1a1a; border-top: 3px solid var(--verde); padding: 2rem; }
+
+    .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--verde); margin-bottom: 1.2rem; }
+
+    .info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    .info-text strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--branco); margin-bottom: 0.2rem; }
+
+    .info-text span { font-size: 0.88rem; color: var(--texto-suave); }
+
+    /* EQUIPE */
+    .equipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .membro { text-align: center; }
+
+    .membro img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 0.5rem; border: 2px solid var(--verde); }
+
+    .membro strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--branco); }
+
+    .membro span { font-size: 0.78rem; color: var(--texto-suave); }
+
+    /* SUCESSO */
+    .form-success { display: none; background: rgba(0,230,118,0.1); border: 1px solid var(--verde); padding: 2rem; text-align: center; }
+
+    .form-success.show { display: block; }
+
+    .form-success h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--verde); letter-spacing: 2px; margin-bottom: 0.5rem; }
+
+    .form-success p { color: var(--texto-suave); }
+
+    footer { background: #050505; border-top: 2px solid var(--verde); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .logo { display: block; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.88rem; color: var(--texto-suave); line-height: 1.7; }
+    .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.4rem; }
+    .footer-col ul li a { font-size: 0.88rem; color: var(--texto-suave); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--branco); }
+    .footer-bottom { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1a1a1a; padding-top: 1.5rem; }
+    .footer-bottom p { font-size: 0.78rem; color: var(--texto-suave); }
+    .footer-bottom span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); }
+
+    @media (max-width: 900px) {
+      .content-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .equipe-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">PLA<span>CAR</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html">Basquete</a></li>
+        <li><a href="contato.html" class="ativo">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Contato</div>
+    <h1>Fale com o <span>PLACAR</span></h1>
+    <p>Tem uma sugestão de pauta, quer anunciar conosco ou só quer bater um papo sobre esportes? A gente está aqui.</p>
+  </section>
+
+  <div class="content-wrap">
+    <!-- FORMULÁRIO -->
+    <div class="form-section">
+      <h2>Envie sua mensagem</h2>
+      <p>Responderemos em até 48 horas úteis. Prometemos.</p>
+
+      <div id="formWrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="assunto">Assunto</label>
+          <select id="assunto">
+            <option value="" disabled selected>Selecione o motivo do contato</option>
+            <option>Sugestão de pauta</option>
+            <option>Erro / Correção de conteúdo</option>
+            <option>Parceria / Anúncio</option>
+            <option>Colaborar como redator</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="esporte">Modalidade de interesse</label>
+          <select id="esporte">
+            <option value="" disabled selected>Relacionado a qual esporte?</option>
+            <option>Futebol</option>
+            <option>Olimpíadas</option>
+            <option>Basquete</option>
+            <option>Múltiplos esportes</option>
+            <option>Geral / Não específico</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Escreva sua mensagem aqui..."></textarea>
+        </div>
+
+        <div class="checkboxes">
+          <label class="checkbox-label">
+            <input type="checkbox" id="newsletter">
+            <span>Quero receber a newsletter semanal do PLACAR</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="termos">
+            <span>Concordo com a política de privacidade e uso dos dados</span>
+          </label>
+        </div>
+
+        <button class="btn-submit" onclick="submitForm()">Enviar mensagem →</button>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <h3>✓ Mensagem enviada!</h3>
+        <p>Obrigado pelo contato. Nossa equipe retornará em breve.</p>
+      </div>
+    </div>
+
+    <!-- INFO SIDEBAR -->
+    <div class="info-section">
+      <div class="info-card">
+        <h3>Informações</h3>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-text">
+            <strong>E-mail editorial</strong>
+            <span>redacao@placar.com.br</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📢</div>
+          <div class="info-text">
+            <strong>Publicidade</strong>
+            <span>comercial@placar.com.br</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✍️</div>
+          <div class="info-text">
+            <strong>Colabore conosco</strong>
+            <span>colaboradores@placar.com.br</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div class="info-text">
+            <strong>Horário de atendimento</strong>
+            <span>Seg–Sex, das 9h às 18h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Nossa Equipe</h3>
+        <div class="equipe-grid">
+          <div class="membro">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Redator">
+            <strong>Marcos Oliveira</strong>
+            <span>Editor-chefe</span>
+          </div>
+          <div class="membro">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=100&q=80" alt="Redatora">
+            <strong>Ana Souza</strong>
+            <span>Futebol Internacional</span>
+          </div>
+          <div class="membro">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Redator">
+            <strong>Pedro Lima</strong>
+            <span>Olimpíadas & Atletismo</span>
+          </div>
+          <div class="membro">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Redatora">
+            <strong>Carla Mendes</strong>
+            <span>Basquete & NBA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Redes Sociais</h3>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div class="info-text">
+            <strong>Instagram</strong>
+            <span>@placar.esportes</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🐦</div>
+          <div class="info-text">
+            <strong>Twitter / X</strong>
+            <span>@placar_blog</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">▶️</div>
+          <div class="info-text">
+            <strong>YouTube</strong>
+            <span>youtube.com/placar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">PLA<span>CAR</span></a>
+      <p>O portal esportivo que analisa além do resultado.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Seções</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="futebol.html">Futebol</a></li>
+        <li><a href="olimpiadas.html">Olimpíadas</a></li>
+        <li><a href="basquete.html">Basquete</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre</h4>
+      <ul>
+        <li><a href="contato.html">Nossa equipe</a></li>
+        <li><a href="contato.html">Política editorial</a></li>
+        <li><a href="contato.html">Anuncie conosco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PLACAR Blog de Esportes. Todos os direitos reservados.</p>
+    <span>Feito com paixão pelo esporte</span>
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const nome = document.getElementById('nome').value;
+    const email = document.getElementById('email').value;
+    const mensagem = document.getElementById('mensagem').value;
+
+    if (!nome || !email || !mensagem) {
+      alert('Por favor, preencha os campos obrigatórios: nome, e-mail e mensagem.');
+      return;
+    }
+
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+</script>
+
+</body>
+</html>
